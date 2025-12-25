@@ -1,46 +1,63 @@
-# Getting Started with Create React App
+# Zustand Counter App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Zustandを使った状態管理のサンプルアプリです。
 
-## Available Scripts
+## 機能
 
-In the project directory, you can run:
+- カウンターの数値を表示
+- `+1` ボタンで数値を増やす
+- `-1` ボタンで数値を減らす
 
-### `npm start`
+## 技術スタック
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- React 18
+- TypeScript
+- Zustand 5
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## ファイル構成
 
-### `npm test`
+```
+src/
+├── App.tsx        # メインコンポーネント
+├── Counter.tsx    # カウンターUI
+└── store.ts       # Zustandストア（状態管理）
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## セットアップ
 
-### `npm run build`
+```bash
+npm install
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+http://localhost:3000 で確認できます。
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Zustandの使い方
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### ストアの定義 (store.ts)
 
-### `npm run eject`
+```typescript
+import { create } from "zustand";
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+interface CounterState {
+  count: number;
+  increment: () => void;
+  decrement: () => void;
+}
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+const useCounterStore = create<CounterState>((set) => ({
+  count: 0,
+  increment: () => set((state) => ({ count: state.count + 1 })),
+  decrement: () => set((state) => ({ count: state.count - 1 })),
+}));
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### コンポーネントでの使用 (Counter.tsx)
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```typescript
+const { count, increment, decrement } = useCounterStore();
+```
 
-## Learn More
+## 参考
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- [Zustand公式ドキュメント](https://docs.pmnd.rs/zustand/getting-started/introduction)
